@@ -1,6 +1,6 @@
 # next.js boilerplate
 
-Minimal Next.js starter. Clone, configure env, and you're building.
+Minimal Next.js starter with a lightweight community board. Clone, configure env, and you're building.
 
 **Stack:** Next.js App Router · TypeScript strict · Tailwind CSS v4 · shadcn/ui · Auth.js v5 · Prisma · Neon
 
@@ -13,7 +13,7 @@ Minimal Next.js starter. Clone, configure env, and you're building.
 ```bash
 git clone <repo-url> my-app
 cd my-app
-pnpm install
+npm install
 ```
 
 ### 2. Set up Neon database
@@ -46,16 +46,16 @@ cp .env.example .env
 ### 5. Push database schema
 
 ```bash
-pnpm prisma db push
+npx prisma@5.22.0 db push
 ```
 
 ### 6. Start dev server
 
 ```bash
-pnpm dev
+npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) — click **Sign in with Google**.
+Open [http://localhost:3000](http://localhost:3000) — browse categories, open posts, and leave comments after signing in.
 
 ---
 
@@ -63,8 +63,11 @@ Open [http://localhost:3000](http://localhost:3000) — click **Sign in with Goo
 
 ```
 ├── app/
-│   ├── layout.tsx              # Root layout (SessionProvider)
-│   ├── page.tsx                # Home — shows auth state
+│   ├── layout.tsx              # Root layout
+│   ├── page.tsx                # Community feed home
+│   ├── posts/new/page.tsx      # Create a post
+│   ├── posts/[postId]/page.tsx # Post detail + comments
+│   ├── categories/[slug]/page.tsx # Category feed
 │   └── (auth)/
 │       ├── login/page.tsx      # Google sign-in
 │       └── error/page.tsx      # Auth error display
@@ -100,7 +103,7 @@ export const config = {
 ## Adding shadcn Components
 
 ```bash
-pnpm dlx shadcn@latest add <component-name>
+npx shadcn@latest add <component-name>
 ```
 
 ## Deploying to Vercel
